@@ -51,7 +51,6 @@
   },
   "devDependencies": {
     "@n8n/node-cli": "^1.6.4",
-    "@n8n/scan-community-package": "^0.39.0",
     "eslint": "9.32.0",
     "n8n-workflow": "^1.120.33",
     "prettier": "3.6.2",
