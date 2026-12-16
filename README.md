@@ -1,138 +1,92 @@
 # n8n-nodes-devdeskapp
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DevdeskApp/n8n-nodes-devdeskapp/master/nodes/DevDeskApp/devdeskapp.svg" width="96" height="96" alt="DevDeskApp Logo" />
-</p>
+This is an n8n community node for the [DevDesk App API](https://docs.devdeskapp.com/api/). It lets you use DevDesk App in your n8n workflows.
 
-<p align="center">
-  <strong>Official n8n Community Node for DevDeskApp developer utilities, data converters, and calculators.</strong>
-</p>
+DevDesk App is a free REST API for jobs Indian online sellers, payroll teams and automation builders repeat every day: UPI payment links, GST return JSON, CTC salary breakup, profit and ROAS, webhook signature checks and WhatsApp messages, plus JSON and text helpers.
 
-<p align="center">
-  <a href="https://docs.devdeskapp.com"><img src="https://img.shields.io/badge/docs-docs.devdeskapp.com-6366f1.svg" alt="Documentation" /></a>
-  <a href="https://n8n.io/workflows/21017-format-json-and-secure-hr-payloads-with-devdeskapp-utilities"><img src="https://img.shields.io/badge/n8n.io-Template_%2321017-10b981.svg" alt="Template #21017" /></a>
-  <a href="https://www.npmjs.com/package/n8n-nodes-devdeskapp"><img src="https://img.shields.io/npm/v/n8n-nodes-devdeskapp.svg" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/n8n-nodes-devdeskapp"><img src="https://img.shields.io/npm/dm/n8n-nodes-devdeskapp.svg" alt="npm downloads" /></a>
-  <a href="https://n8n.io"><img src="https://img.shields.io/badge/n8n-community%20node-orange.svg" alt="n8n community node" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
-</p>
+[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
----
-
-## Overview
-
-[DevDeskApp](https://www.devdeskapp.com) provides 330+ client-side developer utilities, converters, formatters, and financial calculators.
-
-👉 **Official Documentation Portal**: [https://docs.devdeskapp.com](https://docs.devdeskapp.com)  
-👉 **Live n8n Template #21017**: [Format JSON & Secure HR Payloads with DevDeskApp](https://n8n.io/workflows/21017-format-json-and-secure-hr-payloads-with-devdeskapp-utilities)  
-👉 **AI Agents & LLM Function Calling**: [AI Agent Guide](https://docs.devdeskapp.com/solutions/ai-agents)
-
-This official community node integrates these utilities directly into your automated [n8n](https://n8n.io) workflows, executing 100% locally with zero external API calls, zero latency, and complete data privacy.
-
----
-
-## Operations & Capabilities
-
-| Resource | Operation | Description |
-| :--- | :--- | :--- |
-| **JSON Utility** | **Prettify / Format** | Format raw or minified JSON with customizable 2-space, 4-space, or Tab indentation |
-| **JSON Utility** | **Minify** | Strip whitespace from JSON payloads for compact storage and faster network payloads |
-| **JSON Utility** | **Validate** | Validate JSON structure safely and return syntax diagnostics without failing workflows |
-| **Crypto & Hash** | **Hash** | Generate cryptographic hashes: MD5, SHA-1, SHA-256, and SHA-512 |
-| **Crypto & Hash** | **Base64 Encode** | Encode plain UTF-8 text strings into Base64 strings |
-| **Crypto & Hash** | **Base64 Decode** | Decode Base64 strings back to clean UTF-8 text |
-| **Crypto & Hash** | **UUID v4** | Generate cryptographically secure RFC 4122 v4 UUID identifiers |
-| **Text & String** | **Slugify String** | Convert text strings into clean, lowercase, URL-safe SEO slugs |
-| **Text & String** | **Case Converter** | Convert casing to camelCase, kebab-case, snake_case, PascalCase, Uppercase, or Lowercase |
-| **Text & String** | **URL Encode** | Encode text into RFC 3986 percentage-encoded strings for URL queries and payloads |
-| **Text & String** | **URL Decode** | Decode percentage-encoded URL strings back to readable UTF-8 text |
-| **HR & Calculator** | **CTC to In-Hand** | Compute Indian income tax, standard deductions, EPF, professional tax, and net monthly take-home salary from annual CTC |
-| **E-Commerce & FinTech** | **WhatsApp Interactive Payload** | Build Meta Cloud API v20.0 interactive button payloads for order confirmation, shipping alerts, and abandoned cart recovery |
-| **E-Commerce & FinTech** | **Dynamic UPI QR & URI** | Generate NPCI-compliant dynamic UPI payment URI and parameters for order checkout |
-| **E-Commerce & FinTech** | **Profit Margin & ROAS** | Calculate net profit, break-even ROAS, and Indian COD RTO shipping loss for Amazon, Flipkart, and Shopify |
-| **E-Commerce & FinTech** | **Webhook Verifier** | Verify cryptographic HMAC-SHA256 signatures for Razorpay (hex), Shopify (base64), and Stripe (timestamped v1) |
-| **E-Commerce & FinTech** | **Catalog Schema Mapper** | Transform and map product catalogs between Shopify, WooCommerce, and Google Merchant Center |
-| **E-Commerce & FinTech** | **GST JSON to Tabular Data** | Flatten government GST offline tool JSON files (GSTR-1 B2B/B2CS, GSTR-3B, GSTR-2B) into tabular invoice rows |
-| **E-Commerce & FinTech** | **Shipping Label Cropper** | Calculate exact thermal print viewport coordinates (4x6 / A6) and pixel dimensions at 203 & 300 DPI |
-
----
-
-## Prerequisites
-
-- **n8n**: Version 1.0.0 or later (tested up to v2.8.4+)
-- **Node.js**: Version 18.x or later (for self-hosted environments)
-- **Authentication**: No external credentials or API keys required. All operations run directly in your local execution environment.
-
----
+[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Compatibility](#compatibility) · [Resources](#resources) · [Version history](#version-history)
 
 ## Installation
 
-### Method 1: Community Nodes (Recommended)
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation, and use the package name `n8n-nodes-devdeskapp`.
 
-1. Open your n8n workspace.
-2. Navigate to **Settings** > **Community Nodes**.
-3. Select **Install a community node**.
-4. In the **npm Package Name** field, enter:
-   ```text
-   n8n-nodes-devdeskapp
-   ```
-5. Check the agreement checkbox and click **Install**.
-6. Search for `DevDeskApp` in the node palette to add it to any workflow.
+Step by step guide with screenshots: [docs.devdeskapp.com/n8n/installation](https://docs.devdeskapp.com/n8n/installation).
 
-### Method 2: Docker / Self-Hosted
+## Credentials
 
-If running n8n via Docker, mount the community nodes folder or install into your custom nodes directory:
+The node uses a **DevDesk App API** credential (API key).
 
-```bash
-docker exec -u node -it n8n-container npm install n8n-nodes-devdeskapp
-```
+1. Open [devdeskapp.com/developers](https://www.devdeskapp.com/developers), enter your email, accept the API terms and pass the security check.
+2. Copy the key. It starts with `ddk_` and is shown only once.
+3. In n8n, add a **DevDesk App** node, choose **Create new credential**, paste the key into **API Key** and save. n8n checks the key by calling `GET /api/v1/me`.
+4. Leave **Base URL** as `https://www.devdeskapp.com/api/v1`.
 
-Or add to your `Dockerfile`:
+The free plan allows 1,000 requests per key per day (reset at 00:00 UTC). See [authentication](https://docs.devdeskapp.com/api/#authentication).
 
-```dockerfile
-USER node
-RUN cd ~/.n8n/nodes && npm install n8n-nodes-devdeskapp
-```
+## Operations
 
----
+| Resource | Operations |
+|---|---|
+| **E-Commerce** | Build WhatsApp Button Message, Calculate Profit and ROAS, Convert GST JSON to Rows, Create UPI Payment Link, Get Shipping Label Crop Size, Map Product Catalog, Verify Webhook Signature |
+| **HR Calculator** | CTC to In-Hand Salary (India, FY 2025-26 new regime) |
+| **JSON** | Format, Minify, Validate |
+| **Crypto** | Base64 Decode, Base64 Encode, Generate UUID, Hash (MD5, SHA-1, SHA-256, SHA-512) |
+| **Text** | Change Case, Create Slug, URL Decode, URL Encode |
 
-## Usage Example
+Every operation sends one HTTPS request to `https://www.devdeskapp.com/api/v1/{resource}/{operation}` per input item. Parameters and output fields: [operations reference](https://docs.devdeskapp.com/n8n/operations) and [API reference](https://docs.devdeskapp.com/api/).
 
-### Formatting Webhook Payloads and Creating Traced Records
+The node can also be used as a tool by n8n AI agents.
 
-1. Add a **Webhook** node to receive incoming data.
-2. Connect the **DevDeskApp** node:
-   - **Resource**: `JSON Utility`
-   - **Operation**: `Prettify / Format`
-   - **JSON Input**: `={{ $json.body }}`
-   - **Indentation**: `2 Spaces`
-3. Connect a second **DevDeskApp** node:
-   - **Resource**: `Crypto & Hash`
-   - **Operation**: `UUID v4`
-4. Use the resulting formatted payload and unique UUID in your downstream database, Slack, or email notifications.
+## Usage
 
----
+### Create a UPI payment link for each new order
 
-## Privacy & Security
+1. **Shopify Trigger** (or any trigger with an order).
+2. **DevDesk App** → Resource **E-Commerce** → Operation **Create UPI Payment Link**:
+   - **Payee UPI ID**: `store@okaxis`
+   - **Amount**: `{{ $json.total_price }}`
+   - **Order ID**: `{{ $json.name }}`
+3. Send `{{ $json.upiUri }}` to the customer by WhatsApp, email or SMS.
 
-- **100% Local Execution**: All computations (formatting, hashing, encoding, salary calculations) run strictly inside your n8n instance.
-- **Zero External Telemetry**: No payload data, tokens, or execution logs are ever transmitted to DevDeskApp or any third-party service.
-- **OIDC Provenance**: Official packages are built and signed with cryptographic Sigstore Provenance directly through GitHub Actions.
+### Check a Razorpay webhook before trusting it
 
----
+1. **Webhook** node with **Raw Body** turned on.
+2. **DevDesk App** → **E-Commerce** → **Verify Webhook Signature**:
+   - **Provider**: Razorpay
+   - **Webhook Secret**: your Razorpay webhook secret
+   - **Signature**: `{{ $json.headers["x-razorpay-signature"] }}`
+   - **Raw Body**: the raw request body
+3. **If** node on `{{ $json.verified }}`.
 
-## Resources & Links
+Ready made workflows: [docs.devdeskapp.com/templates](https://docs.devdeskapp.com/templates/).
 
-- 📖 **Documentation Portal**: [https://docs.devdeskapp.com](https://docs.devdeskapp.com)
-- 🌟 **Official n8n Template #21017**: [https://n8n.io/workflows/21017](https://n8n.io/workflows/21017-format-json-and-secure-hr-payloads-with-devdeskapp-utilities)
-- 🤖 **AI Agents & LLM Function Calling**: [https://docs.devdeskapp.com/solutions/ai-agents](https://docs.devdeskapp.com/solutions/ai-agents)
-- 🌐 **Web Utilities Suite**: [https://www.devdeskapp.com](https://www.devdeskapp.com)
-- 🐙 **GitHub Repository**: [https://github.com/DevdeskApp/n8n-nodes-devdeskapp](https://github.com/DevdeskApp/n8n-nodes-devdeskapp)
-- 💬 **n8n Community Forum**: [https://community.n8n.io](https://community.n8n.io)
-- 🐛 **Issue Tracker**: [https://github.com/DevdeskApp/n8n-nodes-devdeskapp/issues](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/issues)
+### Errors
 
----
+API errors appear in n8n with the API's message, for example `'payeeVpa' must be a UPI ID like store@okaxis.` Turn on **Settings → On Error → Continue** to keep the workflow running and get the error on the item instead.
+
+## Data and privacy
+
+Request bodies are processed in memory to build the response and are not stored or logged. Webhook secrets are used once to check the signature. See the [Privacy Policy](https://www.devdeskapp.com/privacy-policy#api).
+
+## Compatibility
+
+Tested with n8n 2.8.4 (self-hosted). Uses n8n nodes API version 1, so it is built for current n8n 1.x and 2.x releases. Requires the DevDesk App API credential from version 0.2.0.
+
+## Resources
+
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
+- [DevDesk App API reference](https://docs.devdeskapp.com/api/)
+- [Get a free API key](https://www.devdeskapp.com/developers)
+- [Node documentation](https://docs.devdeskapp.com/n8n/)
+- Support: support@devdeskapp.com
+
+## Version history
+
+- **0.2.0**: every operation now calls the DevDesk App API and needs a free API key. Parameter names and outputs are unchanged. See [CHANGELOG.md](CHANGELOG.md).
+- **0.1.x**: operations ran inside n8n without a key.
 
 ## License
 
-[MIT](LICENSE) (c) 2026 DevDeskApp Community
+[MIT](LICENSE)
