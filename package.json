@@ -1,22 +1,22 @@
 {
   "name": "n8n-nodes-devdeskapp",
-  "version": "0.1.8",
-  "description": "Official n8n community node package for DevDeskApp developer utilities, e-commerce tools, converters, and calculators.",
+  "version": "0.2.0",
+  "description": "n8n node for the DevDesk App API: UPI payment links, GST return JSON, CTC salary, profit and ROAS, webhook signature checks, WhatsApp messages, JSON and text.",
   "keywords": [
     "n8n-community-node-package",
+    "n8n",
     "devdeskapp",
-    "developer-utilities",
-    "ecommerce",
-    "whatsapp-cloud-api",
-    "upi-qr",
-    "profit-calculator",
-    "webhook-verifier",
-    "json-formatter",
+    "devdesk-app-api",
+    "upi",
+    "gst",
     "ctc-calculator",
-    "converters"
+    "webhook-signature",
+    "whatsapp-cloud-api",
+    "profit-calculator",
+    "ecommerce-india"
   ],
   "license": "MIT",
-  "homepage": "https://docs.devdeskapp.com",
+  "homepage": "https://docs.devdeskapp.com/api/",
   "author": {
     "name": "DevDeskApp Community",
     "email": "support@devdeskapp.com",
@@ -26,27 +26,37 @@
     "type": "git",
     "url": "git+https://github.com/DevdeskApp/n8n-nodes-devdeskapp.git"
   },
-  "main": "index.js",
   "scripts": {
-    "build": "tsc && node copy-assets.js",
-    "dev": "tsc --watch",
-    "test": "node test-node.js"
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "node test-node.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
   },
   "files": [
-    "dist",
-    "index.js"
+    "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/DevDeskAppApi.credentials.js"
+    ],
     "nodes": [
       "dist/nodes/DevDeskApp/DevDeskApp.node.js"
     ]
   },
   "devDependencies": {
+    "@n8n/node-cli": "^1.6.4",
     "@n8n/scan-community-package": "^0.39.0",
-    "@types/node": "^26.6.5",
+    "eslint": "9.32.0",
     "n8n-workflow": "^1.120.33",
-    "typescript": "~5.3.3"
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
   },
   "peerDependencies": {
     "n8n-workflow": "*"

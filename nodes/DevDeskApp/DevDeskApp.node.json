@@ -1,0 +1,22 @@
+{
+	"node": "n8n-nodes-devdeskapp.devDeskApp",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Development",
+		"Finance & Accounting",
+		"Sales"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://docs.devdeskapp.com/api/#authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://docs.devdeskapp.com/n8n/operations"
+			}
+		]
+	}
+}

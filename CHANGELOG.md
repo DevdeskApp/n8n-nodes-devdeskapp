@@ -2,6 +2,18 @@
 
 All notable changes to the `n8n-nodes-devdeskapp` package will be documented in this file.
 
+## [0.2.0] - 2026-12-17
+
+### Changed
+- **Every operation now calls the [DevDesk App API](https://docs.devdeskapp.com/api/)** (`https://www.devdeskapp.com/api/v1`) instead of running inside n8n. Add a **DevDesk App API** credential with a free key from [devdeskapp.com/developers](https://www.devdeskapp.com/developers).
+- The node is now declarative (built with `@n8n/node-cli`), so n8n handles requests, item linking and errors.
+- Clearer names in the editor, for example **Create UPI Payment Link**, **Verify Webhook Signature** and **Convert GST JSON to Rows**. Internal parameter and operation values are unchanged, so existing workflows keep their settings and only need the credential.
+- Invalid input now returns a clear error naming the field, for example a UPI ID without `@`, a negative CTC, or an unknown hash algorithm.
+- Stripe signatures with several `v1=` values are accepted when any of them matches, and signatures are compared in constant time.
+
+### Removed
+- The **Currency** field of the UPI operation (UPI only supports INR, which is always used).
+
 ## [0.1.8] - 2026-11-24
 
 ### Fixed
