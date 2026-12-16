@@ -1,12 +1,48 @@
-import type { INodeProperties, INodeType, INodeTypeDescription } from 'n8n-workflow';
-import { NodeConnectionTypes } from 'n8n-workflow';
+import type {
+	IExecuteSingleFunctions,
+	IN8nHttpFullResponse,
+	INodeExecutionData,
+	INodeProperties,
+	INodeType,
+	INodeTypeDescription,
+	JsonObject,
+} from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
+
+// Shows the API's own error message (for example "'payeeVpa' must be a UPI ID like
+// store@okaxis.") instead of n8n's generic "Bad request" text, also when the node is set
+// to continue on error.
+async function throwOnApiError(
+	this: IExecuteSingleFunctions,
+	items: INodeExecutionData[],
+	response: IN8nHttpFullResponse,
+): Promise<INodeExecutionData[]> {
+	if (response.statusCode < 400) {
+		return items;
+	}
+	const responseBody = (response.body ?? {}) as { error?: { code?: string; message?: string } };
+	const message =
+		responseBody.error?.message ?? `The DevDesk App API returned HTTP ${response.statusCode}`;
+	throw new NodeApiError(this.getNode(), responseBody as JsonObject, {
+		message,
+		description: responseBody.error?.code
+			? `Error code: ${responseBody.error.code}. See https://docs.devdeskapp.com/api/#errors`
+			: undefined,
+		httpCode: String(response.statusCode),
+	});
+}
 
 // Every operation is a POST to the DevDesk App API: {baseUrl}/{resource}/{operation}.
 // Parameter names are the JSON body fields, so `body(name)` sends a parameter as-is.
 const body = (property: string) => ({ send: { type: 'body' as const, property } });
 
 const post = (resource: string, operation: string) => ({
-	request: { method: 'POST' as const, url: `/${resource}/${operation}` },
+	request: {
+		method: 'POST' as const,
+		url: `/${resource}/${operation}`,
+		ignoreHttpStatusErrors: true,
+	},
+	output: { postReceive: [throwOnApiError] },
 });
 
 const show = (resource: string, operation?: string[]) => ({
@@ -25,7 +61,7 @@ const calculatorProperties: INodeProperties[] = [
 				name: 'CTC to In-Hand Salary',
 				value: 'ctcToInHand',
 				description: 'Calculate monthly take-home salary, PF and estimated TDS from annual CTC (India, FY 2025-26)',
-				action: 'Calculate in-hand salary from CTC',
+				action: 'Calculate monthly take home salary',
 				routing: post('calculator', 'ctcToInHand'),
 			},
 		],
@@ -130,7 +166,7 @@ const ecommerceProperties: INodeProperties[] = [
 				name: 'Build WhatsApp Button Message',
 				value: 'whatsappPayload',
 				description: 'Build a WhatsApp Cloud API interactive message with up to three reply buttons',
-				action: 'Build a WhatsApp button message',
+				action: 'Build an interactive button message',
 				routing: post('ecommerce', 'whatsappPayload'),
 			},
 			{
@@ -244,7 +280,7 @@ const ecommerceProperties: INodeProperties[] = [
 		type: 'string',
 		displayOptions: show('ecommerce', ['whatsappPayload']),
 		default: 'Confirm Delivery, Change Address, Talk to Support',
-		description: 'Up to three button titles, comma separated or as a JSON array. Each title is cut to 20 characters.',
+		description: 'Up to three button titles, comma-separated or as a JSON array. Each title is cut to 20 characters.',
 		routing: body('buttons'),
 	},
 
@@ -569,7 +605,7 @@ const ecommerceProperties: INodeProperties[] = [
 		type: 'options',
 		displayOptions: show('ecommerce', ['shippingLabelCrop']),
 		options: [
-			{ name: '4 x 6 Inch', value: '4x6', description: '100 x 150 mm' },
+			{ name: '4x6 Inch', value: '4x6', description: '100 x 150 mm' },
 			{ name: 'A6', value: 'a6' },
 		],
 		default: '4x6',
@@ -673,14 +709,14 @@ const textProperties: INodeProperties[] = [
 				name: 'URL Decode',
 				value: 'urlDecode',
 				description: 'Decode percent-encoded text',
-				action: 'URL decode text',
+				action: 'Decode percent encoded text',
 				routing: post('text', 'urlDecode'),
 			},
 			{
 				name: 'URL Encode',
 				value: 'urlEncode',
 				description: 'Percent-encode text for use in a URL',
-				action: 'URL encode text',
+				action: 'Encode text for a link',
 				routing: post('text', 'urlEncode'),
 			},
 		],
@@ -706,7 +742,7 @@ const textProperties: INodeProperties[] = [
 			{ name: 'kebab-case', value: 'kebabCase' },
 			{ name: 'Lower Case', value: 'lowerCase' },
 			{ name: 'PascalCase', value: 'pascalCase' },
-			{ name: 'snake_case', value: 'snakeCase' },
+			{ name: 'Snake Case', value: 'snakeCase' },
 			{ name: 'Upper Case', value: 'upperCase' },
 		],
 		default: 'kebabCase',

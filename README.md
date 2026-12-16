@@ -72,7 +72,7 @@ Request bodies are processed in memory to build the response and are not stored 
 
 ## Compatibility
 
-Tested with n8n 1.x and 2.x. Requires the DevDesk App API credential from version 0.2.0.
+Tested with n8n 2.8.4 (self-hosted). Uses n8n nodes API version 1, so it is built for current n8n 1.x and 2.x releases. Requires the DevDesk App API credential from version 0.2.0.
 
 ## Resources
 

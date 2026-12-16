@@ -45,7 +45,8 @@ for (const [resource, operations] of Object.entries(EXPECTED)) {
 		assert.ok(op, `operation selector for ${resource}`);
 		assert.deepStrictEqual(op.options.map((o) => o.value).sort(), operations);
 		for (const option of op.options) {
-			assert.deepStrictEqual(option.routing.request, { method: 'POST', url: `/${resource}/${option.value}` });
+			assert.deepStrictEqual(option.routing.request, { method: 'POST', url: `/${resource}/${option.value}`, ignoreHttpStatusErrors: true });
+			assert.strictEqual(option.routing.output.postReceive.length, 1, 'API error handler');
 			assert.ok(option.action && option.description, `${option.value} has action and description`);
 			operationCount++;
 		}
