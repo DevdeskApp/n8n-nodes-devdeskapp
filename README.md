@@ -1,7 +1,7 @@
 # @devdeskapp/n8n-nodes-devdeskapp
 
 [![npm version](https://img.shields.io/npm/v/@devdeskapp/n8n-nodes-devdeskapp.svg)](https://www.npmjs.com/package/@devdeskapp/n8n-nodes-devdeskapp)
-[![Release](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/actions/workflows/publish.yml/badge.svg)](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/actions/workflows/publish.yml)
+[![Release](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/actions/workflows/publish.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 This is an n8n community node for [DevDesk Invoices](https://www.devdeskapp.com/invoices). It creates and manages your businesses, customers, products and invoices, records payments and downloads invoice PDFs.
@@ -102,7 +102,7 @@ npm run build
 npm test
 ```
 
-Releases are automatic. Raise the version in `package.json`, describe the change in `CHANGELOG.md` and push to `master`. Once the checks pass, GitHub Actions creates the tag and the release, tests the tag and publishes it to npm with a [provenance statement](https://docs.npmjs.com/generating-provenance-statements).
+Releases are automatic. Raise the version in `package.json`, describe the change in `CHANGELOG.md`, push to `master` and open a pull request into `main`. After the merge, GitHub Actions runs the checks, creates the tag and the release, tests the tag and publishes it to npm with a [provenance statement](https://docs.npmjs.com/generating-provenance-statements).
 
 ## Version history
 

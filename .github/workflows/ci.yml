@@ -1,7 +1,10 @@
 name: CI
 
-# Pushes to master are tested by publish.yml, which calls this file.
+# Work happens on master. The merge into main is tested by publish.yml, which calls this file.
 on:
+  push:
+    branches:
+      - master
   pull_request:
   workflow_dispatch:
   workflow_call:
