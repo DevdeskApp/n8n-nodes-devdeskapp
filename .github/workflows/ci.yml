@@ -1,12 +1,15 @@
 name: CI
 
+# Pushes to master are tested by publish.yml, which calls this file.
 on:
-  push:
-    branches:
-      - master
-      - main
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit or tag to test'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -16,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - uses: actions/setup-node@v4
         with:
