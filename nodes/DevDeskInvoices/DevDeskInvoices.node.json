@@ -1,0 +1,11 @@
+{
+	"node": "@devdeskapp/n8n-nodes-devdeskapp.devDeskInvoices",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting", "Sales"],
+	"alias": ["invoice", "GST", "VAT", "billing", "UPI", "PDF", "customer"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://docs.devdeskapp.com/api/#authentication" }],
+		"primaryDocumentation": [{ "url": "https://docs.devdeskapp.com/n8n/" }]
+	}
+}

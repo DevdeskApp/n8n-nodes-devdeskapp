@@ -1,0 +1,61 @@
+{
+  "name": "@devdeskapp/n8n-nodes-devdeskapp",
+  "version": "0.1.0",
+  "description": "n8n node for DevDesk Invoices: create, issue and track GST and VAT invoices, customers, products and payments.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "devdesk-invoices",
+    "devdeskapp",
+    "invoice",
+    "invoicing",
+    "billing",
+    "gst",
+    "vat"
+  ],
+  "license": "MIT",
+  "homepage": "https://docs.devdeskapp.com/n8n/",
+  "author": {
+    "name": "DevDeskApp Community",
+    "email": "support@devdeskapp.com",
+    "url": "https://www.devdeskapp.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevdeskApp/n8n-nodes-devdeskapp.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "node test-node.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/DevDeskAppApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/DevDeskInvoices/DevDeskInvoices.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.6.4",
+    "eslint": "9.32.0",
+    "n8n-workflow": "^1.120.33",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
