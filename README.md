@@ -1,14 +1,24 @@
 # @devdeskapp/n8n-nodes-devdeskapp
 
+[![npm version](https://img.shields.io/npm/v/@devdeskapp/n8n-nodes-devdeskapp.svg)](https://www.npmjs.com/package/@devdeskapp/n8n-nodes-devdeskapp)
+[![Release](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/actions/workflows/publish.yml/badge.svg)](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/actions/workflows/publish.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 This is an n8n community node for [DevDesk Invoices](https://www.devdeskapp.com/invoices). It creates and manages your businesses, customers, products and invoices, records payments and downloads invoice PDFs.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
-[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Compatibility](#compatibility) · [Resources](#resources) · [Version history](#version-history)
+[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Data and privacy](#data-and-privacy) · [Compatibility](#compatibility) · [Resources](#resources) · [Development](#development) · [Version history](#version-history)
 
 ## Installation
 
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation, and use the package name `@devdeskapp/n8n-nodes-devdeskapp`.
+
+On a self-hosted n8n:
+
+1. Open **Settings → Community Nodes** and select **Install**.
+2. Enter `@devdeskapp/n8n-nodes-devdeskapp`, accept the notice and select **Install**.
+3. Search for **DevDesk Invoices** in the node panel.
 
 ## Credentials
 
@@ -73,14 +83,26 @@ DevDesk Invoices stores what you save: businesses, customers, products, invoices
 
 ## Compatibility
 
-Uses n8n nodes API version 1 and is built for current n8n 1.x and 2.x releases.
+Tested with n8n 2.8.4 (self-hosted). The node uses version 1 of the n8n nodes API. It has no runtime dependencies.
 
 ## Resources
 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 - [Get a free API key](https://www.devdeskapp.com/developers)
 - [Node documentation](https://docs.devdeskapp.com/n8n/)
+- [Report a problem](https://github.com/DevdeskApp/n8n-nodes-devdeskapp/issues)
 - Support: support@devdeskapp.com
+
+## Development
+
+```bash
+npm ci
+npm run lint
+npm run build
+npm test
+```
+
+Releases are automatic. Raise the version in `package.json`, describe the change in `CHANGELOG.md` and push to `master`. Once the checks pass, GitHub Actions creates the tag and the release, tests the tag and publishes it to npm with a [provenance statement](https://docs.npmjs.com/generating-provenance-statements).
 
 ## Version history
 
